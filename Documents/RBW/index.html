@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Richard D. Bank, Author of a Holocaust Trilogy</title>
+  <meta name="description" content="Richard D. Bank introduces The Tree of Sorrow, the final book in his Holocaust Trilogy. Richard also features a Judaism Series of four books." />
+  <meta name="keywords" content="Richard D. Bank, The Tree of Sorrow, Feig, I Am Terezin, The Bus Ride, The Ship to America, The Everything Judaism Book, 101 Things Everyone Should Know About Judaism, The Everything Jewish History and Heritage Book, Why Be Jewish" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:       '#1B2430',
+            'navy-deep':'#111820',
+            parchment:  '#F5EFE3',
+            gold:       '#C9A24B',
+            'gold-lt':  '#E2BF6F',
+            'off-white':'#F4F1EA',
+            charcoal:   '#23262B',
+            'warm-gray':'#8E8778',
+          },
+          fontFamily: {
+            heading: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body:    ['Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ── Base ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #111820; color: #F4F1EA; }
+    h1,h2,h3,h4,h5,h6 { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* ── Grain overlay ────────────────────────── */
+    .grain::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    /* ── Nav states ───────────────────────────── */
+    #main-nav { transition: background 0.4s ease, box-shadow 0.4s ease; }
+    #main-nav.scrolled {
+      background: rgba(17,24,32,0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 40px rgba(0,0,0,0.4);
+    }
+
+    /* ── Nav links ────────────────────────────── */
+    .nav-link {
+      position: relative;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: #F4F1EA;
+      transition: color 0.2s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 1px; background: #C9A24B;
+      transition: width 0.25s cubic-bezier(0.16,1,0.3,1);
+    }
+    .nav-link:hover { color: #C9A24B; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:focus-visible { outline: 2px solid #C9A24B; outline-offset: 4px; border-radius: 1px; }
+
+    /* ── Dropdown ─────────────────────────────── */
+    .dd-parent { position: relative; }
+    .dd-menu {
+      display: none;
+      position: absolute; top: calc(100% + 12px); left: 50%;
+      transform: translateX(-50%);
+      min-width: 230px;
+      background: rgba(17,24,32,0.97);
+      backdrop-filter: blur(16px);
+      border-top: 2px solid #C9A24B;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+      z-index: 200;
+    }
+    .dd-parent:hover .dd-menu,
+    .dd-parent:focus-within .dd-menu { display: block; }
+    .dd-menu a {
+      display: block; padding: 11px 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem; color: #F4F1EA; letter-spacing: 0.04em;
+      transition: color 0.15s, padding-left 0.15s;
+    }
+    .dd-menu a:hover { color: #C9A24B; padding-left: 26px; }
+
+    /* ── Mobile menu ──────────────────────────── */
+    #mobile-menu { display: none; background: rgba(17,24,32,0.98); backdrop-filter: blur(16px); }
+    #mobile-menu.open { display: block; }
+
+    /* ── Buttons ──────────────────────────────── */
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 30px;
+      background: #C9A24B; color: #111820;
+      font-family: 'Inter', sans-serif; font-size: 0.72rem;
+      font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.22s ease, background 0.15s ease;
+    }
+    .btn-gold:hover {
+      background: #E2BF6F;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(201,162,75,0.35);
+    }
+    .btn-gold:active { transform: translateY(0); box-shadow: none; }
+    .btn-gold:focus-visible { outline: 2px solid #C9A24B; outline-offset: 3px; }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 26px;
+      border: 1px solid #C9A24B; color: #C9A24B;
+      font-family: 'Inter', sans-serif; font-size: 0.72rem;
+      font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1),
+                  background 0.15s ease;
+    }
+    .btn-outline:hover { background: rgba(201,162,75,0.1); transform: translateY(-2px); }
+    .btn-outline:active { transform: translateY(0); }
+    .btn-outline:focus-visible { outline: 2px solid #C9A24B; outline-offset: 3px; }
+
+    /* ── Section accent line ──────────────────── */
+    .sec-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #C9A24B;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .sec-label::before {
+      content: ''; display: block; width: 24px; height: 1px; background: #C9A24B;
+    }
+
+    .sec-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.025em; line-height: 1.07;
+    }
+
+    /* ── Gold rule under headings ─────────────── */
+    .gold-rule { width: 40px; height: 2px; background: #C9A24B; margin-top: 14px; }
+    .gold-rule-center { width: 40px; height: 2px; background: #C9A24B; margin: 14px auto 0; }
+
+    /* ── Book card shadow ─────────────────────── */
+    .book-shadow {
+      box-shadow:
+        0 2px 6px rgba(0,0,0,0.35),
+        0 8px 24px rgba(0,0,0,0.45),
+        0 28px 56px rgba(0,0,0,0.3);
+    }
+
+    /* ── Form inputs ──────────────────────────── */
+    .form-input {
+      width: 100%; padding: 13px 16px;
+      background: #16202C;
+      border: 1px solid rgba(201,162,75,0.22);
+      color: #F4F1EA;
+      font-family: 'Inter', sans-serif; font-size: 0.9rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .form-input::placeholder { color: #7C7568; }
+    .form-input:focus { outline: none; border-color: #C9A24B; background: #1B2940; }
+    select.form-input option { background: #16202C; color: #F4F1EA; }
+
+    /* ── Animations ───────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; animation: fadeUp 0.85s cubic-bezier(0.16,1,0.3,1) forwards; }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.15s; }
+    .d3 { animation-delay: 0.28s; }
+    .d4 { animation-delay: 0.42s; }
+
+    /* ── Pull-quote mark ──────────────────────── */
+    .open-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 9rem; line-height: 0;
+      position: absolute; top: 3rem; left: -0.5rem;
+      color: #C9A24B; opacity: 0.18; user-select: none;
+    }
+
+    /* ── Scrollbar ────────────────────────────── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #111820; }
+    ::-webkit-scrollbar-thumb { background: #C9A24B; border-radius: 2px; }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════════ -->
+<nav id="main-nav" class="fixed top-0 left-0 right-0 z-50" role="navigation" aria-label="Main navigation">
+  <div class="max-w-7xl mx-auto px-6 xl:px-12">
+    <div class="flex items-center justify-between h-[76px]">
+
+      <!-- Wordmark -->
+      <a href="#home" class="group flex flex-col leading-none" aria-label="Richard D. Bank — Home">
+        <span class="font-heading text-[1.25rem] text-off-white group-hover:text-gold transition-colors duration-200" style="letter-spacing:-0.01em;">Richard D. Bank</span>
+        <span class="font-body text-[0.6rem] text-warm-gray tracking-[0.15em] uppercase mt-[3px]">Attorney · Author</span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="hidden lg:flex items-center gap-9" role="list">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li class="dd-parent">
+          <button class="nav-link flex items-center gap-1.5 cursor-default" aria-haspopup="true" aria-expanded="false">
+            Books
+            <svg class="w-2.5 h-2.5 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="dd-menu" role="menu" aria-label="Books submenu">
+            <a href="#newly-released" role="menuitem">Newly Released</a>
+            <a href="#the-bus-ride" role="menuitem">The Bus Ride</a>
+            <a href="#holocaust-trilogy" role="menuitem">Holocaust Trilogy Series</a>
+            <a href="#books-judaism" role="menuitem">Books About Judaism</a>
+            <a href="#other-books" role="menuitem">Other Books</a>
+          </div>
+        </li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li class="dd-parent">
+          <button class="nav-link flex items-center gap-1.5 cursor-default" aria-haspopup="true" aria-expanded="false">
+            Services
+            <svg class="w-2.5 h-2.5 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="dd-menu" role="menu" aria-label="Services submenu">
+            <a href="#writing-coach" role="menuitem">Writing Coach</a>
+            <a href="#speaking" role="menuitem">Speaking &amp; Reading Engagements</a>
+          </div>
+        </li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Desktop CTA -->
+      <a href="#contact" class="hidden lg:inline-flex btn-gold text-[0.65rem]">Get in Touch</a>
+
+      <!-- Hamburger -->
+      <button id="hamburger" class="lg:hidden p-2 -mr-1 text-off-white hover:text-gold transition-colors" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" role="dialog" aria-label="Mobile navigation">
+    <div class="px-6 pt-4 pb-8 space-y-1 border-t border-white/10">
+      <a href="#home" class="block py-3 font-body text-xs tracking-widest uppercase text-off-white hover:text-gold transition-colors">Home</a>
+      <div class="py-2">
+        <p class="font-body text-[0.6rem] tracking-widest uppercase text-warm-gray mb-1">Books</p>
+        <a href="#newly-released" class="block py-2 pl-3 font-body text-sm text-off-white/75 hover:text-gold transition-colors">Newly Released</a>
+        <a href="#the-bus-ride" class="block py-2 pl-3 font-body text-sm text-off-white/75 hover:text-gold transition-colors">The Bus Ride</a>
+        <a href="#holocaust-trilogy" class="block py-2 pl-3 font-body text-sm text-off-white/75 hover:text-gold transition-colors">Holocaust Trilogy Series</a>
+        <a href="#books-judaism" class="block py-2 pl-3 font-body text-sm text-off-white/75 hover:text-gold transition-colors">Books About Judaism</a>
+        <a href="#other-books" class="block py-2 pl-3 font-body text-sm text-off-white/75 hover:text-gold transition-colors">Other Books</a>
+      </div>
+      <a href="#about" class="block py-3 font-body text-xs tracking-widest uppercase text-off-white hover:text-gold transition-colors">About</a>
+      <div class="py-2">
+        <p class="font-body text-[0.6rem] tracking-widest uppercase text-warm-gray mb-1">Services</p>
+        <a href="#writing-coach" class="block py-2 pl-3 font-body text-sm text-off-white/75 hover:text-gold transition-colors">Writing Coach</a>
+        <a href="#speaking" class="block py-2 pl-3 font-body text-sm text-off-white/75 hover:text-gold transition-colors">Speaking &amp; Reading Engagements</a>
+      </div>
+      <a href="#contact" class="block py-3 font-body text-xs tracking-widest uppercase text-off-white hover:text-gold transition-colors">Contact</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden grain" style="background: #0E141C;">
+
+  <!-- Layered radial gradients -->
+  <div class="absolute inset-0" aria-hidden="true">
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse 90% 70% at 75% 55%, rgba(201,162,75,0.08) 0%, transparent 65%);"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse 55% 80% at 15% 85%, rgba(27,36,48,0.9) 0%, transparent 55%);"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse 70% 35% at 50% 0%, rgba(201,162,75,0.04) 0%, transparent 50%);"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-40" style="background: linear-gradient(to top, #111820, transparent);"></div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 xl:px-12 py-36 lg:py-0 w-full">
+    <div class="grid lg:grid-cols-2 gap-12 xl:gap-20 items-center">
+
+      <!-- Copy -->
+      <div>
+        <p class="sec-label fade-up d1 mb-6">Attorney &middot; Author &middot; Storyteller</p>
+        <h1 class="sec-title text-[clamp(3.5rem,8vw,5.5rem)] text-off-white fade-up d2">
+          Richard D.<br/>
+          <em style="font-style:normal; color:#C9A24B;">Bank</em>
+        </h1>
+        <div class="gold-rule fade-up d2 my-7 opacity-60"></div>
+        <p class="font-body text-warm-gray text-xl fade-up d3 mb-3" style="line-height:1.7; max-width:480px;">
+          Author of ten books — including the acclaimed <em style="color:#F4F1EA; font-style:italic;">Holocaust Trilogy</em> and four works on Jewish faith and heritage.
+        </p>
+        <p class="font-body text-warm-gray/90 text-lg fade-up d3 mb-10" style="line-height:1.8; max-width:460px;">
+          For almost all my years inhabiting this planet, I have been writing — exploring how stories illuminate who we are, where we come from, and what we carry forward.
+        </p>
+        <div class="flex flex-wrap gap-4 fade-up d4">
+          <a href="#holocaust-trilogy" class="btn-gold">Explore the Trilogy</a>
+          <a href="#about" class="btn-outline">About Richard</a>
+        </div>
+      </div>
+
+      <!-- Portrait -->
+      <div class="relative flex justify-center lg:justify-start fade-up d3">
+        <div class="relative" style="max-width:320px; width:100%;">
+          <!-- Corner accents -->
+          <div class="absolute -top-4 -left-4 w-12 h-12 border-t-2 border-l-2 border-gold/35" aria-hidden="true"></div>
+          <div class="absolute -bottom-4 -right-4 w-12 h-12 border-b-2 border-r-2 border-gold/35" aria-hidden="true"></div>
+          <!-- Glow -->
+          <div class="absolute inset-0 scale-90 blur-3xl" style="background: radial-gradient(ellipse at 60% 50%, rgba(201,162,75,0.12) 0%, transparent 70%);" aria-hidden="true"></div>
+          <!-- Image -->
+          <div class="relative">
+            <img
+              src="Richard_D_Bank.jpg"
+              alt="Richard D. Bank, author portrait"
+              class="w-full book-shadow"
+              style="aspect-ratio:4/5; object-fit:cover; object-position:center top;"
+              loading="eager"
+            />
+            <!-- Gradient overlay -->
+            <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(14,20,28,0.45) 0%, transparent 50%);" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-35" aria-hidden="true">
+    <span class="font-body text-[0.6rem] tracking-widest uppercase text-off-white">Scroll</span>
+    <div class="w-px h-10" style="background: linear-gradient(to bottom, #F4F1EA, transparent);"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     NEWLY RELEASED
+═══════════════════════════════════════════════ -->
+<section id="newly-released" class="relative py-24 xl:py-32" style="background:#1B2430;">
+  <div class="max-w-7xl mx-auto px-6 xl:px-12">
+
+    <div class="mb-16">
+      <p class="sec-label mb-5">Just Published</p>
+      <h2 class="sec-title text-[clamp(2.2rem,5vw,3.5rem)] text-off-white">Newly Released</h2>
+      <div class="gold-rule"></div>
+    </div>
+
+    <!-- The Ship to America -->
+    <div class="grid lg:grid-cols-2 gap-8 lg:gap-24 xl:gap-28 items-center mb-20 pb-20" style="border-bottom:1px solid rgba(201,162,75,0.12);">
+      <div class="flex justify-center lg:justify-end">
+        <div class="relative group" style="max-width:300px;">
+          <div class="absolute inset-0 scale-90 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" style="background: radial-gradient(ellipse, rgba(201,162,75,0.2) 0%, transparent 70%);" aria-hidden="true"></div>
+          <div class="relative">
+            <img
+              src="The_Ship_to_America_hd.jpg"
+              alt="The Ship to America book cover"
+              class="w-full book-shadow"
+              style="aspect-ratio:2/3; object-fit:cover;"
+              loading="lazy"
+            />
+            <span class="absolute top-4 right-0 bg-gold text-navy-deep font-body font-bold text-[0.6rem] tracking-widest uppercase px-3 py-1.5">New Release</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="sec-label mb-5">Latest Work</p>
+        <h3 class="sec-title text-[clamp(2rem,4vw,3rem)] text-off-white mb-5">The Ship to America</h3>
+        <p class="font-body text-warm-gray text-lg mb-8" style="line-height:1.8;">
+          Richard D. Bank's newest release — a deeply researched and emotionally resonant story of memory, identity, and the immigrant experience. A work about what it means to begin again, to carry the past, and to choose the future.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#" class="btn-gold">Purchase on Amazon</a>
+          <button onclick="document.getElementById('modal-ship').classList.remove('hidden')" class="btn-outline">Learn More</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- The Bus Ride -->
+    <div id="the-bus-ride" class="grid lg:grid-cols-2 gap-8 lg:gap-24 xl:gap-28 items-center">
+      <div class="lg:order-2 flex justify-center lg:justify-start">
+        <div class="relative group" style="max-width:300px;">
+          <div class="absolute inset-0 scale-90 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" style="background: radial-gradient(ellipse, rgba(201,162,75,0.2) 0%, transparent 70%);" aria-hidden="true"></div>
+          <img
+            src="The_Bus_Ride2.jpg"
+            alt="The Bus Ride book cover"
+            class="relative w-full book-shadow"
+            style="aspect-ratio:2/3; object-fit:cover; object-position:center;"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div class="lg:order-1">
+        <p class="sec-label mb-5">Preceding Work</p>
+        <h3 class="sec-title text-[clamp(2rem,4vw,3rem)] text-off-white mb-5">The Bus Ride</h3>
+        <p class="font-body text-warm-gray text-lg mb-8" style="line-height:1.8;">
+          Thematically connected to the Holocaust Trilogy and preceded by <em class="text-off-white/80">The Tree of Sorrow</em>, <em class="text-off-white/80">The Bus Ride</em> continues Bank's unflinching examination of history, identity, and human resilience.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#" class="btn-gold">Purchase on Amazon</a>
+          <button onclick="document.getElementById('modal-bus').classList.remove('hidden')" class="btn-outline">Learn More</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     PULL-QUOTE BAND
+═══════════════════════════════════════════════ -->
+<section class="relative py-20 overflow-hidden" style="background:#0E141C;">
+  <div class="absolute inset-0" aria-hidden="true" style="background: radial-gradient(ellipse 70% 120% at 50% 50%, rgba(201,162,75,0.055) 0%, transparent 70%);"></div>
+  <div class="relative max-w-4xl mx-auto px-6 xl:px-12 text-center">
+
+    <blockquote class="relative mb-12">
+      <span class="open-quote" aria-hidden="true">&ldquo;</span>
+      <p class="font-heading text-[clamp(1.4rem,3.5vw,2.1rem)] text-off-white relative z-10 pt-8" style="font-style:italic; line-height:1.55; letter-spacing:-0.01em;">
+        Being a writer would mean so many things&hellip; being a thinker and even a philosopher, exploring and loving — a quiet calm person who was open to life.
+      </p>
+      <footer class="mt-6 font-body text-gold text-xs tracking-widest uppercase">&mdash; Charles Reich</footer>
+    </blockquote>
+
+    <div class="w-20 h-px mx-auto my-10" style="background: rgba(201,162,75,0.25);"></div>
+
+    <blockquote>
+      <p class="font-heading text-[clamp(1.15rem,2.5vw,1.65rem)] text-off-white/75" style="font-style:italic; line-height:1.6;">
+        &ldquo;Unless you write yourself, you can't know how wonderful it is&hellip;&rdquo;
+      </p>
+      <footer class="mt-5 font-body text-gold/60 text-xs tracking-widest uppercase">&mdash; Anne Frank</footer>
+    </blockquote>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     HOLOCAUST TRILOGY
+═══════════════════════════════════════════════ -->
+<section id="holocaust-trilogy" class="relative py-24 xl:py-32" style="background:#F5EFE3; color:#23262B;">
+  <div class="max-w-7xl mx-auto px-6 xl:px-12">
+
+    <div class="text-center mb-20">
+      <p class="font-body text-xs tracking-widest uppercase font-semibold mb-5" style="color:#C9A24B; display:flex; align-items:center; justify-content:center; gap:10px;">
+        <span style="display:block;width:24px;height:1px;background:#C9A24B;"></span>
+        A Literary Trilogy
+        <span style="display:block;width:24px;height:1px;background:#C9A24B;"></span>
+      </p>
+      <h2 class="sec-title text-[clamp(2.2rem,5vw,3.5rem)]" style="color:#23262B;">The Holocaust Trilogy</h2>
+      <div class="gold-rule-center mb-8"></div>
+      <p class="font-body text-lg max-w-2xl mx-auto" style="line-height:1.8; color:#686058;">
+        <em>I Am Terezin</em>, <em>Feig</em>, and <em>The Tree of Sorrow</em> comprise Richard's Holocaust Trilogy — three works of witness, memory, and indomitable spirit.
+      </p>
+    </div>
+
+    <!-- Book I: I Am Terezin -->
+    <div class="grid lg:grid-cols-2 gap-8 lg:gap-24 xl:gap-28 items-center mb-24 pb-24" style="border-bottom:1px solid rgba(124,117,104,0.18);">
+      <div class="flex justify-center lg:justify-end">
+        <div class="relative" style="max-width:280px;">
+          <div class="absolute -bottom-5 -right-5 w-full h-full" style="background:rgba(201,162,75,0.13); z-index:0;"></div>
+          <img
+            src="I_ Am_Terezin2.jpg"
+            alt="I Am Terezin book cover"
+            class="relative z-10 w-full book-shadow"
+            style="aspect-ratio:2/3; object-fit:contain; background:#F5EFE3;"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div>
+        <span class="font-body text-[0.65rem] tracking-widest uppercase font-semibold" style="color:#C9A24B;">Holocaust Trilogy &middot; Book I</span>
+        <h3 class="sec-title text-[clamp(2rem,4vw,2.8rem)] mt-3 mb-4" style="color:#23262B;">I Am Terezin</h3>
+        <div class="gold-rule mb-6"></div>
+        <blockquote class="pl-5 mb-8" style="border-left:2px solid #C9A24B;">
+          <p class="font-heading text-xl" style="font-style:italic; line-height:1.6; color:#23262B; letter-spacing:-0.01em;">
+            "Richard Bank has given Theresienstadt a voice, complete with a personality, a moral rudder and a self-deprecation that is endearing&hellip; a remarkable, readable and informative work."
+          </p>
+          <footer class="mt-3 font-body text-base" style="color:#686058;">
+            &mdash; Nathan Katz, Ph.D., Distinguished Professor Emeritus, former Director of Jewish Studies, Florida International University
+          </footer>
+        </blockquote>
+        <a href="#" class="btn-gold" style="background:#C9A24B; color:#111820;">Purchase on Amazon</a>
+      </div>
+    </div>
+
+    <!-- Book II: Feig -->
+    <div class="grid lg:grid-cols-2 gap-8 lg:gap-24 xl:gap-28 items-center mb-24 pb-24" style="border-bottom:1px solid rgba(124,117,104,0.18);">
+      <div class="lg:order-2 flex justify-center lg:justify-start">
+        <div class="relative" style="max-width:380px;">
+          <div class="absolute -bottom-5 -left-5 w-full h-full" style="background:rgba(201,162,75,0.13); z-index:0;"></div>
+          <img
+            src="FEIG2.jpg"
+            alt="Feig book cover"
+            class="relative z-10 w-full book-shadow"
+            style="aspect-ratio:2/3; object-fit:cover; mix-blend-mode:multiply;"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div class="lg:order-1">
+        <span class="font-body text-[0.65rem] tracking-widest uppercase font-semibold" style="color:#C9A24B;">Holocaust Trilogy &middot; Book II</span>
+        <h3 class="sec-title text-[clamp(2rem,4vw,2.8rem)] mt-3 mb-4" style="color:#23262B;">Feig</h3>
+        <div class="gold-rule mb-5"></div>
+        <p class="font-body text-lg mb-6" style="line-height:1.8; color:#686058;">
+          Philadelphia attorney David Gold has never done a daring thing in his life — until he meets Jacob Feig, an Auschwitz survivor accused of murder.
+        </p>
+        <blockquote class="pl-5 mb-8" style="border-left:2px solid #C9A24B;">
+          <p class="font-heading text-xl" style="font-style:italic; line-height:1.6; color:#23262B; letter-spacing:-0.01em;">
+            "In the end, Feig is really David Gold's book&hellip; his insistence that they share their hardest, deepest secrets leads to a deeper connection to the world."
+          </p>
+          <footer class="mt-3 font-body text-base" style="color:#686058;">
+            &mdash; Simone Zelitch, author of &ldquo;Louisa,&rdquo; Community College of Philadelphia
+          </footer>
+        </blockquote>
+        <a href="#" class="btn-gold" style="background:#C9A24B; color:#111820;">Purchase on Amazon</a>
+      </div>
+    </div>
+
+    <!-- Book III: The Tree of Sorrow -->
+    <div class="grid lg:grid-cols-2 gap-8 lg:gap-24 xl:gap-28 items-center">
+      <div class="flex justify-center lg:justify-end">
+        <div class="relative" style="max-width:280px;">
+          <div class="absolute -bottom-5 -right-5 w-full h-full" style="background:rgba(201,162,75,0.13); z-index:0;"></div>
+          <img
+            src="The_Tree_of_Sorrow2.png"
+            alt="The Tree of Sorrow book cover"
+            class="relative z-10 w-full book-shadow"
+            style="aspect-ratio:2/3; object-fit:contain; background:#F5EFE3;"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div>
+        <span class="font-body text-[0.65rem] tracking-widest uppercase font-semibold" style="color:#C9A24B;">Holocaust Trilogy &middot; Book III</span>
+        <h3 class="sec-title text-[clamp(2rem,4vw,2.8rem)] mt-3 mb-4" style="color:#23262B;">The Tree of Sorrow</h3>
+        <div class="gold-rule mb-5"></div>
+        <p class="font-body text-lg mb-6" style="line-height:1.8; color:#686058;">
+          The concluding volume — exploring what it means to grow up in the shadow of Holocaust survivors, and the weight of inherited memory across generations.
+        </p>
+        <blockquote class="pl-5 mb-8" style="border-left:2px solid #C9A24B;">
+          <p class="font-heading text-xl" style="font-style:italic; line-height:1.6; color:#23262B; letter-spacing:-0.01em;">
+            "Filled with rich detail, narrative and dialogue&hellip; fully immerses the reader into an unforgettable journey toward love, loss and transcendence."
+          </p>
+          <footer class="mt-3 font-body text-base" style="color:#686058;">
+            &mdash; Ayesha F. Hamid, author of &ldquo;The Borderland Between Worlds&rdquo;
+          </footer>
+        </blockquote>
+        <div class="flex flex-wrap gap-3">
+          <a href="#" class="btn-gold" style="background:#C9A24B; color:#111820;">Amazon</a>
+          <a href="#" class="btn-outline" style="border-color:#C9A24B; color:#C9A24B;">Target</a>
+          <a href="#" class="btn-outline" style="border-color:#C9A24B; color:#C9A24B;">Barnes &amp; Noble</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     BOOKS ABOUT JUDAISM
+═══════════════════════════════════════════════ -->
+<section id="books-judaism" class="relative py-24 xl:py-32" style="background:#1B2430;">
+  <div class="max-w-7xl mx-auto px-6 xl:px-12">
+
+    <div class="mb-16">
+      <p class="sec-label mb-5">Faith &amp; Heritage</p>
+      <h2 class="sec-title text-[clamp(2.2rem,5vw,3.5rem)] text-off-white">Books About Judaism</h2>
+      <div class="gold-rule mb-8"></div>
+      <p class="font-body text-warm-gray text-lg max-w-2xl" style="line-height:1.8;">
+        Richard D. Bank presents four books about Judaism — accessible, comprehensive works tracing faith, history, and the living traditions of the Jewish people.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-8">
+
+      <!-- Card -->
+      <div class="group flex flex-col">
+        <div class="relative overflow-hidden mb-6 flex-shrink-0">
+          <img
+            src="Everything_Judaism_Book2.png"
+            alt="The Everything Judaism Book cover"
+            class="w-full book-shadow transition-transform duration-500 group-hover:scale-[1.025]"
+            style="aspect-ratio:2/3; object-fit:contain; background:#fff;"
+            loading="lazy"
+          />
+        </div>
+        <div class="flex flex-col flex-1">
+          <h3 class="font-heading text-xl text-off-white mb-3" style="line-height:1.3;">The Everything Judaism Book</h3>
+          <p class="font-body text-warm-gray text-base flex-1 mb-5" style="line-height:1.7;">
+            A complete primer to the Jewish Faith — from Abraham to Zionism, all you need to understand the key events, people, and places.
+          </p>
+          <a href="#" class="btn-outline text-[0.65rem] self-start">Learn More</a>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="group flex flex-col">
+        <div class="relative overflow-hidden mb-6 flex-shrink-0">
+          <img
+            src="101 Things Everyone Should Know about Judiasm.jpg"
+            alt="101 Things Everyone Should Know About Judaism cover"
+            class="w-full book-shadow transition-transform duration-500 group-hover:scale-[1.025]"
+            style="aspect-ratio:2/3; object-fit:contain; background:#fff;"
+            loading="lazy"
+          />
+        </div>
+        <div class="flex flex-col flex-1">
+          <h3 class="font-heading text-xl text-off-white mb-3" style="line-height:1.3;">101 Things Everyone Should Know About Judaism</h3>
+          <p class="font-body text-warm-gray text-base flex-1 mb-5" style="line-height:1.7;">
+            Compact and comprehensive — from the significance of the Torah and Talmud, to holidays, religious objects, and the meaning of mitzvot.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <a href="#" class="btn-outline text-[0.65rem]">Amazon</a>
+            <a href="#" class="btn-outline text-[0.65rem]">S&amp;S</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="group flex flex-col">
+        <div class="relative overflow-hidden mb-6 flex-shrink-0">
+          <img
+            src="Jewish History Heritage2.jpg"
+            alt="The Everything Jewish History & Heritage Book cover"
+            class="w-full book-shadow transition-transform duration-500 group-hover:scale-[1.025]"
+            style="aspect-ratio:2/3; object-fit:contain; background:#fff;"
+            loading="lazy"
+          />
+        </div>
+        <div class="flex flex-col flex-1">
+          <h3 class="font-heading text-xl text-off-white mb-3" style="line-height:1.3;">The Everything Jewish History &amp; Heritage Book</h3>
+          <p class="font-body text-warm-gray text-base flex-1 mb-5" style="line-height:1.7;">
+            A sweeping survey of Jewish history and heritage — from ancient times to the modern era, told with clarity and depth.
+          </p>
+          <a href="#" class="btn-outline text-[0.65rem] self-start">Learn More</a>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="group flex flex-col">
+        <div class="relative overflow-hidden mb-6 flex-shrink-0">
+          <img
+            src="why_be_Jewish2.jpg"
+            alt="Why Be Jewish? book cover"
+            class="w-full book-shadow transition-transform duration-500 group-hover:scale-[1.025]"
+            style="aspect-ratio:2/3; object-fit:cover;"
+            loading="lazy"
+          />
+        </div>
+        <div class="flex flex-col flex-1">
+          <h3 class="font-heading text-xl text-off-white mb-3" style="line-height:1.3;">Why Be Jewish?</h3>
+          <p class="font-body text-warm-gray text-base flex-1 mb-5" style="line-height:1.7;">
+            A guide to discovering and maintaining Jewish traditions and values — thoughtful, warm, and deeply personal in its approach.
+          </p>
+          <a href="#" class="btn-outline text-[0.65rem] self-start">Learn More</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     OTHER BOOKS
+═══════════════════════════════════════════════ -->
+<section id="other-books" class="relative py-24 xl:py-32" style="background:#111820;">
+  <div class="max-w-7xl mx-auto px-6 xl:px-12">
+
+    <div class="mb-16">
+      <p class="sec-label mb-5">Writing &amp; Craft</p>
+      <h2 class="sec-title text-[clamp(2.2rem,5vw,3.5rem)] text-off-white">Other Books</h2>
+      <div class="gold-rule"></div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8 lg:gap-24 xl:gap-28 items-center">
+
+      <div class="flex justify-center lg:justify-start">
+        <div class="relative group" style="max-width:300px;">
+          <img
+            src="The_Everything_guide_to_writing_nonfiction.png"
+            alt="The Everything Guide to Writing Nonfiction cover"
+            class="relative w-full book-shadow"
+            style="aspect-ratio:2/3; object-fit:contain; background:#111820;"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <div>
+        <h3 class="sec-title text-[clamp(2rem,4vw,3rem)] text-off-white mb-5">The Everything Guide to Writing Nonfiction</h3>
+        <p class="font-body text-warm-gray text-lg mb-8" style="line-height:1.8;">
+          An authoritative, comprehensive guide to every form of nonfiction writing — from memoirs and personal essays to journalism and beyond.
+        </p>
+        <a href="#" class="btn-outline">Purchase</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     ABOUT
+═══════════════════════════════════════════════ -->
+<section id="about" class="relative py-24 xl:py-32" style="background:#F5EFE3; color:#23262B;">
+  <div class="max-w-7xl mx-auto px-6 xl:px-12">
+    <div class="grid lg:grid-cols-3 gap-24 xl:gap-28 items-start">
+
+      <!-- Sticky portrait column -->
+      <div class="lg:col-span-1">
+        <div class="lg:sticky lg:top-28">
+          <div class="relative" style="max-width:320px;">
+            <div class="absolute -bottom-5 -left-5 w-full h-full" style="background:rgba(201,162,75,0.12); z-index:0;"></div>
+            <img
+              src="Richard_D_Bank.jpg"
+              alt="Richard D. Bank, author"
+              class="relative z-10 w-full book-shadow"
+              style="aspect-ratio:4/5; object-fit:cover; object-position:center top;"
+              loading="lazy"
+            />
+          </div>
+          <div class="mt-8">
+            <p class="font-heading text-2xl" style="color:#23262B; letter-spacing:-0.02em;">Richard D. Bank</p>
+            <p class="font-body text-base mt-1" style="color:#686058;">Attorney &middot; Author &middot; Writing Coach</p>
+            <div class="mt-5">
+              <a href="#contact" class="btn-gold" style="background:#C9A24B; color:#111820;">Get in Touch</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bio copy -->
+      <div class="lg:col-span-2">
+        <p class="font-body text-xs tracking-widest uppercase font-semibold mb-5" style="color:#C9A24B; display:flex; align-items:center; gap:10px;">
+          <span style="display:block;width:24px;height:1px;background:#C9A24B;"></span>
+          The Author
+        </p>
+        <h2 class="sec-title text-[clamp(2.2rem,5vw,3.5rem)] mb-4" style="color:#23262B;">About Richard</h2>
+        <div class="gold-rule mb-10"></div>
+
+        <div class="font-body space-y-6" style="line-height:1.85; font-size:1.2rem; color:rgba(35,38,43,0.94);">
+          <p>
+            Richard D. Bank received his BA from Temple University and his Juris Doctor from University of Pennsylvania Law School. He is the author of ten books. Most recently he published <em>The Bus Ride</em>, preceded by <em>The Tree of Sorrow</em>, which along with <em>I Am Terezin</em> and <em>Feig</em>, comprise his Holocaust Trilogy.
+          </p>
+          <p>
+            Richard has published more than one hundred articles, short stories, essays, poetry, Op-Eds, and book reviews for publications including <em>The Philadelphia Inquirer</em>, <em>Moment Magazine</em>, <em>Midstream</em>, <em>Philadelphia Jewish Exponent</em>, <em>Northeast Corridor</em>, <em>Writer's Digest</em>, <em>Voices International</em>, <em>Rathalla Review</em>, and <em>Philadelphia Forum</em>.
+          </p>
+
+          <blockquote class="pl-6 my-10" style="border-left:2px solid #C9A24B;">
+            <p class="font-heading text-[1.6rem]" style="font-style:italic; line-height:1.5; color:#23262B; letter-spacing:-0.015em;">
+              "For almost all my years inhabiting this planet, I have been writing — exploring how stories illuminate who we are, where we come from, and what we carry forward."
+            </p>
+          </blockquote>
+
+          <p>
+            For Richard, writing is not merely a craft — it is a calling. Are you a writer? If you find yourself turning life's moments into stories, looking for the metaphor in the mundane, seeing narrative in everything around you — then you already know. The question isn't whether to write. It's whether to commit to sharing what only you can see.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SERVICES
+═══════════════════════════════════════════════ -->
+<section id="services" class="relative py-24 xl:py-32" style="background:#1B2430;">
+  <div class="max-w-7xl mx-auto px-6 xl:px-12">
+
+    <div class="text-center mb-20">
+      <p class="font-body text-xs tracking-widest uppercase font-semibold mb-5" style="color:#C9A24B; display:flex; align-items:center; justify-content:center; gap:10px;">
+        <span style="display:block;width:24px;height:1px;background:#C9A24B;"></span>
+        Work With Richard
+        <span style="display:block;width:24px;height:1px;background:#C9A24B;"></span>
+      </p>
+      <h2 class="sec-title text-[clamp(2.2rem,5vw,3.5rem)] text-off-white">Services</h2>
+      <div class="gold-rule-center"></div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-10">
+
+      <!-- Writing Coach -->
+      <div id="writing-coach" class="relative p-10" style="border:1px solid rgba(201,162,75,0.2); background:rgba(244,241,234,0.025);">
+        <div class="absolute top-0 left-10 w-14 h-0.5" style="background:#C9A24B;"></div>
+        <div class="w-11 h-11 flex items-center justify-center mb-7" style="border:1px solid rgba(201,162,75,0.3);">
+          <svg class="w-5 h-5" style="color:#C9A24B;" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+          </svg>
+        </div>
+        <h3 class="sec-title text-[2rem] text-off-white mb-5">Writing Coach</h3>
+        <p class="font-body text-warm-gray text-lg mb-8" style="line-height:1.8;">
+          With decades of experience as both a practicing attorney and a published author, Richard brings analytical precision to the craft of writing. Whether you're working on a memoir, novel, essay collection, or nonfiction project, he offers focused, honest guidance to help you find — and sustain — your voice.
+        </p>
+        <a href="#contact" class="btn-gold">Inquire About Coaching</a>
+      </div>
+
+      <!-- Speaking -->
+      <div id="speaking" class="relative p-10" style="border:1px solid rgba(201,162,75,0.2); background:rgba(244,241,234,0.025);">
+        <div class="absolute top-0 left-10 w-14 h-0.5" style="background:#C9A24B;"></div>
+        <div class="w-11 h-11 flex items-center justify-center mb-7" style="border:1px solid rgba(201,162,75,0.3);">
+          <svg class="w-5 h-5" style="color:#C9A24B;" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+          </svg>
+        </div>
+        <h3 class="sec-title text-[2rem] text-off-white mb-5">Speaking &amp; Reading Engagements</h3>
+        <p class="font-body text-warm-gray text-lg mb-8" style="line-height:1.8;">
+          Over the years, I have spoken to all sorts of groups, both large and small, to talk about my books and the subjects they involve. Audiences have ranged from Rotary clubs to religious institutions, senior citizen centers to high school classes, political and charitable organizations to book clubs. Whatever the venue, both the audience and I have always benefited from and enjoyed the experience.
+        </p>
+        <a href="#contact" class="btn-gold">Book an Engagement</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════════════ -->
+<section id="contact" class="relative py-24 xl:py-32" style="background:#0E141C;">
+  <div class="absolute inset-0" aria-hidden="true" style="background: radial-gradient(ellipse 65% 70% at 50% 100%, rgba(201,162,75,0.06) 0%, transparent 70%);"></div>
+  <div class="relative max-w-2xl mx-auto px-6 xl:px-12">
+
+    <div class="text-center mb-16">
+      <p class="font-body text-xs tracking-widest uppercase font-semibold mb-5" style="color:#C9A24B; display:flex; align-items:center; justify-content:center; gap:10px;">
+        <span style="display:block;width:24px;height:1px;background:#C9A24B;"></span>
+        Reach Out
+        <span style="display:block;width:24px;height:1px;background:#C9A24B;"></span>
+      </p>
+      <h2 class="sec-title text-[clamp(2.2rem,5vw,3.5rem)] text-off-white">Contact</h2>
+      <div class="gold-rule-center mb-8"></div>
+      <p class="font-body text-warm-gray text-lg" style="line-height:1.8;">
+        Available for speaking engagements, reading events, and writing coaching inquiries. All messages are read personally.
+      </p>
+    </div>
+
+    <form class="space-y-5" action="#" method="post" novalidate>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label for="name" class="block font-body text-[0.65rem] tracking-widest uppercase mb-2" style="color:#8E8778;">Your Name</label>
+          <input type="text" id="name" name="name" class="form-input" placeholder="Full name" required autocomplete="name" />
+        </div>
+        <div>
+          <label for="email" class="block font-body text-[0.65rem] tracking-widest uppercase mb-2" style="color:#8E8778;">Email Address</label>
+          <input type="email" id="email" name="email" class="form-input" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+      </div>
+      <div>
+        <label for="subject" class="block font-body text-[0.65rem] tracking-widest uppercase mb-2" style="color:#8E8778;">Subject</label>
+        <select id="subject" name="subject" class="form-input" style="appearance:none; cursor:pointer; background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A24B' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E\"); background-repeat:no-repeat; background-position:right 16px center;">
+          <option value="">Select a topic&hellip;</option>
+          <option value="speaking">Speaking / Reading Engagement</option>
+          <option value="coaching">Writing Coaching Inquiry</option>
+          <option value="book">Book Questions</option>
+          <option value="other">General Correspondence</option>
+        </select>
+      </div>
+      <div>
+        <label for="message" class="block font-body text-[0.65rem] tracking-widest uppercase mb-2" style="color:#8E8778;">Message</label>
+        <textarea id="message" name="message" rows="6" class="form-input" placeholder="Your message&hellip;" required></textarea>
+      </div>
+      <div class="pt-2">
+        <button type="submit" class="btn-gold w-full justify-center text-[0.72rem]">
+          Send Message
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </div>
+    </form>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer class="py-10" style="background:#0A0F15; border-top:1px solid rgba(201,162,75,0.1);">
+  <div class="max-w-7xl mx-auto px-6 xl:px-12">
+    <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+
+      <div class="text-center lg:text-left">
+        <p class="font-heading text-xl text-off-white" style="letter-spacing:-0.01em;">Richard D. Bank</p>
+        <p class="font-body text-xs text-warm-gray mt-1">richbankwriter.com</p>
+      </div>
+
+      <nav class="flex flex-wrap justify-center gap-5" aria-label="Footer navigation">
+        <a href="#home" class="font-body text-warm-gray hover:text-gold transition-colors text-[0.65rem] tracking-widest uppercase">Home</a>
+        <a href="#newly-released" class="font-body text-warm-gray hover:text-gold transition-colors text-[0.65rem] tracking-widest uppercase">Newly Released</a>
+        <a href="#holocaust-trilogy" class="font-body text-warm-gray hover:text-gold transition-colors text-[0.65rem] tracking-widest uppercase">Trilogy</a>
+        <a href="#books-judaism" class="font-body text-warm-gray hover:text-gold transition-colors text-[0.65rem] tracking-widest uppercase">Judaism Books</a>
+        <a href="#about" class="font-body text-warm-gray hover:text-gold transition-colors text-[0.65rem] tracking-widest uppercase">About</a>
+        <a href="#services" class="font-body text-warm-gray hover:text-gold transition-colors text-[0.65rem] tracking-widest uppercase">Services</a>
+        <a href="#contact" class="font-body text-warm-gray hover:text-gold transition-colors text-[0.65rem] tracking-widest uppercase">Contact</a>
+      </nav>
+
+      <p class="font-body text-warm-gray text-xs">&copy; 2026 richbankwriter.com</p>
+
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════
+     MODALS
+═══════════════════════════════════════════════ -->
+
+<!-- Ship to America modal -->
+<div id="modal-ship" class="hidden fixed inset-0 z-[200] flex items-center justify-center p-6" role="dialog" aria-modal="true" aria-labelledby="modal-ship-title">
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="document.getElementById('modal-ship').classList.add('hidden')"></div>
+  <!-- Panel -->
+  <div class="relative max-w-2xl w-full" style="background:#1B2430; border:1px solid rgba(201,162,75,0.35); box-shadow:0 32px 80px rgba(0,0,0,0.6);">
+    <div class="absolute top-0 left-10 right-10 h-0.5" style="background:linear-gradient(to right,transparent,#C9A24B,transparent);"></div>
+    <div class="p-10">
+      <p class="font-body text-xs tracking-widest uppercase mb-4" style="color:#C9A24B;">About the Book</p>
+      <h3 id="modal-ship-title" class="font-heading text-3xl text-off-white mb-6" style="letter-spacing:-0.02em;">The Ship to America</h3>
+      <p class="font-body text-lg" style="line-height:1.85; color:#c8c0b4;">
+        <em>The Ship to America</em> is a work of fiction based on the experiences of an extended Russian Jewish family fleeing oppression during the first two decades of the twentieth century. Traveling through Europe, seventeen-year-old Dave Michelbank — having lived in a small Ukrainian village — enters a world he never could have imagined. Reaching America, Dave reunites with his brother and together they strive to establish a new life for themselves and bring the remainder of the family to join them, while facing the challenges of daily life, labor strife, and a World War.
+      </p>
+      <div class="mt-8 flex justify-end">
+        <button onclick="document.getElementById('modal-ship').classList.add('hidden')" class="btn-gold">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bus Ride modal -->
+<div id="modal-bus" class="hidden fixed inset-0 z-[200] flex items-center justify-center p-6" role="dialog" aria-modal="true" aria-labelledby="modal-bus-title">
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="document.getElementById('modal-bus').classList.add('hidden')"></div>
+  <!-- Panel -->
+  <div class="relative max-w-2xl w-full" style="background:#1B2430; border:1px solid rgba(201,162,75,0.35); box-shadow:0 32px 80px rgba(0,0,0,0.6);">
+    <div class="absolute top-0 left-10 right-10 h-0.5" style="background:linear-gradient(to right,transparent,#C9A24B,transparent);"></div>
+    <div class="p-10">
+      <p class="font-body text-xs tracking-widest uppercase mb-4" style="color:#C9A24B;">About the Book</p>
+      <h3 id="modal-bus-title" class="font-heading text-3xl text-off-white mb-6" style="letter-spacing:-0.02em;">The Bus Ride</h3>
+      <p class="font-body text-lg" style="line-height:1.85; color:#c8c0b4;">
+        In June of 1933 sixteen-year-old Lou Bank was living in Los Angeles with an aunt and uncle after his family had moved back to Philadelphia so he could complete high school. One day he was summoned by relatives and given the money needed to purchase a one-way ticket to board a bus destined for Philadelphia where his father lay gravely ill. With all his worldly possessions stuffed into a tattered suitcase and six dollars in his pocket, Lou hoped the six-day trip would leave enough time to reach his father while he was still alive. <em>The Bus Ride</em> is a tale based on a true story that traverses the length and breadth of the country and while it is primarily Lou's story and that of his family, it is also an account of a populace rich in its diversity, inhabiting a multifarious milieu in America during the early twentieth century.
+      </p>
+      <div class="mt-8 flex justify-end">
+        <button onclick="document.getElementById('modal-bus').classList.add('hidden')" class="btn-gold">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════ -->
+<script>
+  // Nav — transparent → solid on scroll
+  const nav = document.getElementById('main-nav');
+  function updateNav() {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // Hamburger toggle
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen   = document.getElementById('icon-open');
+  const iconClose  = document.getElementById('icon-close');
+
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open);
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+  });
+
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    });
+  });
+
+  // Smooth scroll with nav offset
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      const offset = nav.offsetHeight + 20;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+
+  // Close any open modal on Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('[id^="modal-"]').forEach(m => m.classList.add('hidden'));
+    }
+  });
+</script>
+
+</body>
+</html>
