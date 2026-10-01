@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - PhillyGameJam.com</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">PhillyGameJam.com</a>
+      <button class="nav-toggle" id="navToggle">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="history.html">GJ History</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <ul class="mobile-menu" id="mobileMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="history.html">GJ History</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Skyline Header -->
+  <div class="skyline-header">
+    <svg class="skyline-svg" viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:rgba(0,0,0,0);stop-opacity:0" />
+          <stop offset="100%" style="stop-color:rgba(0,0,0,0.15);stop-opacity:0.15" />
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="300" fill="url(#skyGradient)"/>
+      <g id="skyline" fill="rgba(0,0,0,0.1)">
+        <rect x="200" y="100" width="40" height="200"/>
+        <polygon points="180,100 220,60 260,100"/>
+        <rect x="100" y="130" width="50" height="170"/>
+        <rect x="300" y="140" width="45" height="160"/>
+        <rect x="420" y="110" width="55" height="190"/>
+        <rect x="550" y="125" width="48" height="175"/>
+        <rect x="680" y="135" width="50" height="165"/>
+        <rect x="800" y="160" width="40" height="140"/>
+        <rect x="920" y="100" width="50" height="200"/>
+        <rect x="1050" y="145" width="45" height="155"/>
+      </g>
+    </svg>
+    <h1>About Us</h1>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <section>
+      <h2>Our Mission</h2>
+      <p>PhillyGameJam.com exists as a neutral, informational resource for everyone interested in game jamming in the Philadelphia area. We aim to connect creators, provide practical information, and help foster a vibrant, inclusive community of game developers.</p>
+    </section>
+
+    <section>
+      <h2>What We Do</h2>
+      <div class="content-grid">
+        <div class="card">
+          <h3>Inform</h3>
+          <p>Provide accurate, up-to-date information about game jamming events, venues, and resources in the Delaware Valley.</p>
+        </div>
+        <div class="card">
+          <h3>Connect</h3>
+          <p>Help creators find each other, discover local opportunities, and become part of the thriving Philly game development scene.</p>
+        </div>
+        <div class="card">
+          <h3>Educate</h3>
+          <p>Share guides, best practices, and lessons learned from years of game jamming in Philadelphia.</p>
+        </div>
+        <div class="card">
+          <h3>Support</h3>
+          <p>Highlight opportunities to participate in or organize game jams, from small local jams to Global Game Jam events.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Who We Are</h2>
+      <p>PhillyGameJam.com is maintained by members of the Philadelphia game development community who believe in the power of collaborative creation and community-driven innovation. We're game developers, organizers, and enthusiasts who have experienced the magic of game jams firsthand.</p>
+      <p>This site is not affiliated with any single event organizer, but rather serves as an independent resource for the entire region.</p>
+    </section>
+
+    <section>
+      <h2>The Philadelphia Game Dev Scene</h2>
+      <p>Philadelphia has established itself as a significant hub for independent game development. With institutions like Drexel University and Temple University regularly hosting Global Game Jam events, a dedicated Philly Game Mechanics community, and numerous smaller indie game jams throughout the year, the city offers abundant opportunities for creators to collaborate, learn, and grow.</p>
+      <p>Our community values inclusivity, skill-sharing, and the joy of creation over commercial success. New creators are always welcome.</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>PhillyGameJam.com</h3>
+        <p style="font-size: 0.9rem; color: rgba(255,255,255,0.7);">The neutral informational resource for everything game jamming in Philadelphia.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p style="font-size: 0.9rem;"><a href="mailto:info@phillygamejam.com">info@phillygamejam.com</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 PhillyGameJam.com. Not affiliated with any specific event organizers.</p>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    navToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>

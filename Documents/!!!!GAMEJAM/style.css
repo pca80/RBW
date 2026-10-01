@@ -1,0 +1,622 @@
+/* Main Stylesheet - PhillyGameJam.com */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-orange: #ff6b35;
+  --primary-pink: #ff8f65;
+  --primary-red: #d84d42;
+  --dark-text: #1a1a1a;
+  --light-text: #4a4a4a;
+  --bg-white: #ffffff;
+  --bg-light: #f8f6f1;
+  --accent: #ff6b35;
+  --border-color: #e0e0e0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  line-height: 1.6;
+  color: var(--dark-text);
+  background-color: var(--bg-white);
+}
+
+/* Typography */
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.8rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+p {
+  margin-bottom: 0.8rem;
+  color: var(--light-text);
+  line-height: 1.7;
+}
+
+a {
+  color: var(--primary-orange);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--primary-red);
+}
+
+/* Navigation */
+nav {
+  background-color: var(--bg-white);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.8rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--dark-text);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: none;
+  list-style: none;
+  gap: 0;
+}
+
+.nav-links li a {
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  color: var(--dark-text);
+}
+
+.nav-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  padding: 0.5rem;
+}
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-white);
+  border-bottom: 1px solid var(--border-color);
+  list-style: none;
+  flex-direction: column;
+}
+
+.mobile-menu.active {
+  display: flex;
+}
+
+.mobile-menu li {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.mobile-menu li a {
+  display: block;
+  padding: 1rem;
+  color: var(--dark-text);
+}
+
+/* Hero Section */
+.hero {
+  color: white;
+  padding: 2rem 1rem;
+  position: relative;
+  overflow: hidden;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  background-size: auto 100% !important;
+  background-repeat: no-repeat;
+  background-position: center bottom !important;
+}
+
+.hero-overlay {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.75) 25%, rgba(255,255,255,0.7) 75%, rgba(255,255,255,0.7) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-title,
+.hero-description,
+.hero-subheading,
+.hero h1,
+.hero h2,
+.hero p {
+  color: #000 !important;
+}
+
+.hero-description {
+  font-size: 1.2rem !important;
+  line-height: 1.8;
+}
+
+/* What is Game Jamming Section */
+.what-is-jamming {
+  background-color: var(--bg-light);
+  padding: 2rem 1rem;
+}
+
+.what-is-jamming-layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.what-is-jamming-content {
+  order: 1;
+}
+
+.what-is-jamming-image {
+  order: 2;
+  width: 100%;
+  max-width: 100%;
+}
+
+.what-is-jamming-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.what-is-jamming h2 {
+  margin-top: 0;
+}
+
+.what-is-jamming p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+@media (min-width: 768px) {
+  .what-is-jamming-layout {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2rem;
+  }
+
+  .what-is-jamming-content {
+    order: 1;
+  }
+
+  .what-is-jamming-image {
+    order: 2;
+    max-width: 100%;
+  }
+}
+
+/* Hero Layout - Image positioning */
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-text {
+  order: 1;
+}
+
+.hero-image {
+  order: 2;
+  width: 100%;
+  max-width: 100%;
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .hero-layout {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2rem;
+  }
+
+  .hero-text {
+    order: 1;
+  }
+
+  .hero-image {
+    order: 2;
+    max-width: 100%;
+  }
+}
+
+/* Image Text Section */
+.image-text-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.image-text-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.image-text-content {
+  order: 1;
+}
+
+.image-text-image {
+  order: 2;
+  width: 100%;
+  max-width: 100%;
+}
+
+.image-text-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .image-text-layout {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2rem;
+  }
+
+  .image-text-content {
+    order: 1;
+  }
+
+  .image-text-image {
+    order: 2;
+    max-width: 100%;
+  }
+}
+
+/* Skyline Header */
+.skyline-header {
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8f65 25%, #d84d42 75%, #ff6b35 100%);
+  background-image: url('gdj-philadelphia-3659417.svg');
+  background-size: auto 100%;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  padding: 1rem 1rem;
+  position: relative;
+  height: 80px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.skyline-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.85) 25%, rgba(255,255,255,0.8) 75%, rgba(255,255,255,0.8) 100%);
+  z-index: 1;
+}
+
+.skyline-header svg {
+  display: none;
+}
+
+.skyline-header h1 {
+  position: relative;
+  z-index: 2;
+  color: #000;
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .skyline-header {
+    height: 70px;
+  }
+
+  .skyline-header h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Main Content */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+section {
+  margin-bottom: 1.5rem;
+}
+
+/* Content Grid */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .content-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card {
+  background-color: var(--bg-light);
+  padding: 1.2rem;
+  border-radius: 4px;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+/* Footer */
+footer {
+  background-color: var(--dark-text);
+  color: white;
+  padding: 1.5rem 1rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+}
+
+@media (min-width: 768px) {
+  .footer-content {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.footer-section h3 {
+  color: white;
+  font-size: 1rem;
+  margin-top: 0;
+  margin-bottom: 0.6rem;
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.footer-section a {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-section a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 1rem;
+}
+
+/* Blog Listing */
+.blog-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.blog-post-card {
+  background-color: var(--bg-light);
+  padding: 1.2rem;
+  border-radius: 4px;
+  border-left: 4px solid var(--primary-orange);
+}
+
+.blog-post-card h2 {
+  font-size: 1.4rem;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.blog-meta {
+  font-size: 0.85rem;
+  color: #999;
+  margin-bottom: 0.8rem;
+}
+
+.blog-post-card p {
+  margin-bottom: 1rem;
+}
+
+.blog-post-card a {
+  font-weight: 600;
+  display: inline-block;
+}
+
+/* Contact Form */
+.contact-form {
+  max-width: 600px;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-orange);
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+button {
+  background-color: var(--primary-orange);
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: var(--primary-red);
+}
+
+/* Event Card */
+.event-card {
+  background-color: var(--bg-light);
+  padding: 1.2rem;
+  border-radius: 4px;
+  border-top: 3px solid var(--primary-orange);
+}
+
+.event-date {
+  font-weight: 600;
+  color: var(--primary-orange);
+  font-size: 0.95rem;
+}
+
+.event-location {
+  font-size: 0.9rem;
+  color: #999;
+  margin-bottom: 0.8rem;
+}
+
+/* Utilities */
+.text-center {
+  text-align: center;
+}
+
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+
+/* Responsive Typography */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .skyline-header {
+    height: 100px;
+  }
+
+  .skyline-header h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Skyline SVG styling */
+.skyline-svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}

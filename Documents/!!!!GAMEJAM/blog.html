@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog - PhillyGameJam.com</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">PhillyGameJam.com</a>
+      <button class="nav-toggle" id="navToggle">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="history.html">GJ History</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <ul class="mobile-menu" id="mobileMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="history.html">GJ History</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Skyline Header -->
+  <div class="skyline-header">
+    <svg class="skyline-svg" viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:rgba(0,0,0,0);stop-opacity:0" />
+          <stop offset="100%" style="stop-color:rgba(0,0,0,0.15);stop-opacity:0.15" />
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="300" fill="url(#skyGradient)"/>
+      <g id="skyline" fill="rgba(0,0,0,0.1)">
+        <rect x="200" y="100" width="40" height="200"/>
+        <polygon points="180,100 220,60 260,100"/>
+        <rect x="100" y="130" width="50" height="170"/>
+        <rect x="300" y="140" width="45" height="160"/>
+        <rect x="420" y="110" width="55" height="190"/>
+        <rect x="550" y="125" width="48" height="175"/>
+        <rect x="680" y="135" width="50" height="165"/>
+        <rect x="800" y="160" width="40" height="140"/>
+        <rect x="920" y="100" width="50" height="200"/>
+        <rect x="1050" y="145" width="45" height="155"/>
+      </g>
+    </svg>
+    <h1>Blog</h1>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <section>
+      <div class="blog-list">
+        <article class="blog-post-card">
+          <div class="blog-meta">Published January 12, 2026</div>
+          <h2>Setting Up a Game Jamming Venue</h2>
+          <p>Interested in hosting a game jam event in Philadelphia? Whether you're planning an intimate jam for 10 people or a massive event for 100+, this guide covers the essentials of venue setup, both physical and virtual.</p>
+          <p><a href="blog-post-1.html">Read the full article →</a></p>
+        </article>
+
+        <article class="blog-post-card">
+          <div class="blog-meta">Published December 28, 2025</div>
+          <h2>First Time at a Game Jam? Here's What to Expect</h2>
+          <p>Nervous about attending your first game jam? Learn what the experience is really like, what to bring, how to find a team, and tips for making the most of your 48 hours of creative intensity.</p>
+          <p><a href="#">Read the full article →</a></p>
+        </article>
+
+        <article class="blog-post-card">
+          <div class="blog-meta">Published December 10, 2025</div>
+          <h2>Building a Theme: Lessons from Past Jams</h2>
+          <p>The theme announcement is the heart of a game jam. Discover what makes a great game jam theme, how previous Philly Game Jam events have selected themes, and why some themes lead to more diverse and interesting games.</p>
+          <p><a href="#">Read the full article →</a></p>
+        </article>
+
+        <article class="blog-post-card">
+          <div class="blog-meta">Published November 15, 2025</div>
+          <h2>Tools & Engines: What Local Jammers Use</h2>
+          <p>From Unity and Godot to Gamemaker and web-based tools, the Philadelphia game jam community uses a wide variety of game development platforms. Learn what tools different developers prefer and why.</p>
+          <p><a href="#">Read the full article →</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>PhillyGameJam.com</h3>
+        <p style="font-size: 0.9rem; color: rgba(255,255,255,0.7);">The neutral informational resource for everything game jamming in Philadelphia.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p style="font-size: 0.9rem;"><a href="mailto:info@phillygamejam.com">info@phillygamejam.com</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 PhillyGameJam.com. Not affiliated with any specific event organizers.</p>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    navToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
